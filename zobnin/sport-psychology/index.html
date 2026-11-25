@@ -12253,6 +12253,32 @@ span.form-error:not(:first-child) {
 .age-prices .ap-price-list li:has(.verify){flex-wrap:wrap;row-gap:6px}
 .age-prices .ap-price-list li .verify{margin-top:0}
 </style>
+<style id="sport-psychology-human-layout">
+#ages .age-prices{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+#ages .ap-price-card{min-height:auto;overflow:hidden}
+#ages .ap-price-bottom{display:none}
+#ages .age-text{margin:18px 0 0;color:var(--muted,#5f6168);line-height:1.6}
+#ages .ap-price-card::before,#positions .ap-price-card::before{content:"";display:block;aspect-ratio:16/8.5;margin:-30px -30px 26px;background-position:center;background-size:cover}
+#ages .ap-price-card:nth-child(1)::before{background-image:url('https://kate-pm-ai.github.io/zobnin/glavnaya/assets/live-system/academy-2.jpg')}
+#ages .ap-price-card:nth-child(2)::before{background-image:url('https://kate-pm-ai.github.io/zobnin/glavnaya/assets/live-system/academy-3.jpg')}
+#ages .ap-price-card:nth-child(3)::before{background-image:url('https://kate-pm-ai.github.io/zobnin/glavnaya/assets/live-system/academy-4.jpg')}
+#ages .ap-price-card:nth-child(4)::before{background-image:url('https://kate-pm-ai.github.io/zobnin/glavnaya/assets/live-system/academy-1.jpg')}
+#ages .ap-price-title{font-size:clamp(26px,2.1vw,34px)}
+#positions .age-positions{gap:26px}
+#positions .ap-price-card{overflow:hidden}
+#positions .ap-price-card:nth-child(1)::before{background-image:url('https://kate-pm-ai.github.io/zobnin/glavnaya/assets/live-system/academy-1.jpg')}
+#positions .ap-price-card:nth-child(2)::before{background-image:url('https://kate-pm-ai.github.io/zobnin/glavnaya/assets/live-system/academy-4.jpg')}
+#prices .ap-price-value{display:inline-flex;padding:9px 13px;border-radius:10px;background:var(--surface,#f2f2f4);font-family:inherit;font-size:18px;font-weight:700;line-height:1.35;text-transform:none}
+#prices .ap-price-card--featured .ap-price-value{background:rgba(255,255,255,.12)}
+#coaches .coach-card{overflow:hidden;padding:0}
+#coaches .coach-card::before{content:"";display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:linear-gradient(145deg,#273e4f 0%,#172733 100%);color:#fff;font-family:var(--font-display);font-size:clamp(52px,6vw,88px);line-height:1}
+#coaches .coach-card:nth-child(1)::before{content:"АО"}
+#coaches .coach-card:nth-child(2)::before{content:"ЮМ"}
+#coaches .coach-card:nth-child(3)::before{content:"С"}
+#coaches .coach-body{padding:28px 28px 32px;min-height:240px}
+@media(max-width:860px){#ages .age-prices{grid-template-columns:1fr}}
+@media(max-width:640px){#ages .age-prices{display:flex}#ages .ap-price-card::before,#positions .ap-price-card::before{margin:-24px -24px 22px}}
+</style>
 </head>
 <body class="baby-football-page">
         <div class="page">
