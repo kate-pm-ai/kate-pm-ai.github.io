@@ -12593,6 +12593,23 @@ html {
   font-size: 13px;
   font-weight: 700;
 }
+
+/* Match the site container gutters after the landing's CSS reset. */
+.individual-training-page .address-scope {
+  --container: inherit;
+}
+.individual-training-page .container {
+  padding-inline: 40px;
+}
+
+@media (min-width: 1720px) {
+  .individual-training-page .container { padding-inline: 100px; }
+}
+
+@media (max-width: 767px) {
+  .individual-training-page .container { padding-inline: 20px; }
+}
+
 </style></head><body><div class="page">
         <header class="header ">
             <div class="container">
