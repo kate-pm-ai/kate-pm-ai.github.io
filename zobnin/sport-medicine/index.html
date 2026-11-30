@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Макет страницы «Спортивная медицина» - ZOBNIN TEAM</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: #171717;
+      background: #ececf1;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+
+    .preview-toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px 18px;
+      min-height: 68px;
+      padding: 10px 20px;
+      background: #fff;
+      border-bottom: 1px solid #d8d8de;
+    }
+
+    .preview-title { font-size: 15px; font-weight: 700; }
+    .view-switcher { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #f0f0f4; }
+
+    .view-button {
+      min-height: 40px;
+      padding: 8px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #55555c;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .view-button[aria-pressed="true"] { color: #fff; background: #ce2424; }
+    .open-page { justify-self: end; color: #55555c; font-size: 14px; text-underline-offset: 3px; }
+    :is(.view-button, .open-page):focus-visible { outline: 2px solid #171717; outline-offset: 2px; }
+
+    .preview-stage { display: flex; justify-content: center; min-width: 0; padding: 12px; }
+    .preview-frame {
+      display: block;
+      width: min(1440px, 100%);
+      height: 100%;
+      border: 0;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 12px 36px #17171726;
+    }
+
+    .preview-stage[data-view="mobile"] .preview-frame { width: min(390px, 100%); border-radius: 22px; }
+
+    @media (max-width: 720px) {
+      .preview-toolbar { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 12px; gap: 8px; }
+      .preview-title { grid-column: 1 / -1; }
+      .view-switcher { justify-self: start; }
+      .view-button { padding-inline: 12px; font-size: 13px; }
+      .open-page { font-size: 12px; text-align: right; }
+      .preview-stage { padding: 0; }
+      .preview-stage .preview-frame { border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="preview-toolbar">
+    <div class="preview-title">Макет страницы «Спортивная медицина»</div>
+    <div class="view-switcher" role="group" aria-label="Версия макета">
+      <button class="view-button" type="button" data-view-button="desktop" aria-pressed="true">Десктоп</button>
+      <button class="view-button" type="button" data-view-button="mobile" aria-pressed="false">Мобильная</button>
+    </div>
+    <a class="open-page" href="./prototype.html" target="_blank" rel="noopener">Открыть без рамки ↗</a>
+  </header>
+
+  <main class="preview-stage" data-view="desktop">
+    <iframe class="preview-frame" title="Макет страницы спортивной медицины ZOBNIN TEAM"></iframe>
+  </main>
+
+  <script>
+    const stage = document.querySelector('.preview-stage');
+    const frame = document.querySelector('iframe');
+    const openPage = document.querySelector('.open-page');
+    const buttons = document.querySelectorAll('[data-view-button]');
+    const params = new URLSearchParams(location.search);
+    const prototype = new URL(openPage.href);
+
+    if (params.has('v')) prototype.searchParams.set('v', params.get('v'));
+    prototype.hash = location.hash;
+    frame.src = prototype.href;
+    openPage.href = prototype.href;
+
+    function setView(view) {
+      stage.dataset.view = view;
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset.viewButton === view));
+      }
+    }
+
+    const initialView = params.get('view');
+    setView(initialView === 'desktop' || initialView === 'mobile'
+      ? initialView
+      : matchMedia('(max-width: 720px)').matches ? 'mobile' : 'desktop');
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        setView(button.dataset.viewButton);
+        const url = new URL(location.href);
+        url.searchParams.set('view', button.dataset.viewButton);
+        history.replaceState(null, '', url);
+      });
+    }
+  </script>
+</body>
+</html>
