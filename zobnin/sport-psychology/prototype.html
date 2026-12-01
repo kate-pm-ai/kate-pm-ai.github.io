@@ -12611,7 +12611,42 @@ html {
   .individual-training-page .container { padding-inline: 20px; }
 }
 
-</style></head><body><div class="page">
+</style><style>
+.individual-training-page .hero-price-options {
+  padding: 10px 14px; margin-top: 14px; border-inline-start: 3px solid var(--red);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--surface);
+  color: var(--ink); font-size: 14px; line-height: 1.45;
+}
+.individual-training-page .hero-price-options p { margin: 0; font-weight: 800; }
+.individual-training-page .hero-price-options small { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+.individual-training-page .stat-value-age { white-space: nowrap; }
+.individual-training-page .stat-value-age span { margin-inline-start: .22em; font-size: .56em; }
+#positions .age-positions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+#positions .age-positions .ap-price-text { margin:18px 0 0; color:var(--muted,#5f6168); line-height:1.6; }
+@media(max-width:640px) {
+  #positions .age-positions { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:12px; padding-bottom:12px; }
+  #positions .age-positions > * { flex:0 0 86%; scroll-snap-align:start; min-width:0; }
+}
+.age-prices.age-prices .ap-price-card, .age-positions.age-positions .ap-price-card{ display: flex; flex-direction: column; min-height: 380px; padding: 30px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); box-shadow: var(--shadow-sm); position: relative; transition: transform var(--transition-normal), box-shadow var(--transition-normal); }
+.age-prices.age-prices .ap-price-card:hover, .age-positions.age-positions .ap-price-card:hover{ transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.age-prices.age-prices .ap-price-card--featured, .age-positions.age-positions .ap-price-card--featured{ background: var(--ink); color: var(--white); border-color: var(--ink); box-shadow: var(--shadow-md); }
+.age-prices.age-prices .ap-price-card--featured h3, .age-positions.age-positions .ap-price-card--featured h3{ color: var(--white); }
+.age-prices.age-prices .ap-price-tag, .age-positions.age-positions .ap-price-tag{ align-self: flex-start; padding: 7px 12px; border-radius: var(--radius-pill); background: var(--surface); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); }
+.age-prices.age-prices .ap-price-card--featured .ap-price-tag, .age-positions.age-positions .ap-price-card--featured .ap-price-tag{ background: var(--red); color: white; }
+.age-prices.age-prices .ap-price-title, .age-positions.age-positions .ap-price-title{ margin-top: 18px; font-size: 24px; line-height: 1.1; }
+.age-prices.age-prices .ap-price-list, .age-positions.age-positions .ap-price-list{ list-style: none; padding: 0; margin: 22px 0 26px; font-size: 14px; color: #55555b; display: grid; gap: 10px; }
+.age-prices.age-prices .ap-price-card--featured .ap-price-list, .age-positions.age-positions .ap-price-card--featured .ap-price-list{ color: rgba(255, 255, 255, 0.78); }
+.age-prices.age-prices .ap-price-list li, .age-positions.age-positions .ap-price-list li{ padding-bottom: 10px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; }
+.age-prices.age-prices .ap-price-card--featured .ap-price-list li, .age-positions.age-positions .ap-price-card--featured .ap-price-list li{ border-color: rgba(255, 255, 255, 0.14); }
+.age-prices.age-prices .ap-price-bottom, .age-positions.age-positions .ap-price-bottom{ margin-top: auto; padding-top: 10px; }
+.age-prices.age-prices .ap-price-value, .age-positions.age-positions .ap-price-value{ font-family: var(--font-display); font-size: 40px; font-weight: 900; line-height: 1; color: var(--ink); }
+.age-prices.age-prices .ap-price-card--featured .ap-price-value, .age-positions.age-positions .ap-price-card--featured .ap-price-value{ color: var(--white); }
+.age-prices.age-prices .ap-price-unit, .age-positions.age-positions .ap-price-unit{ margin-top: 5px; font-size: 12px; color: var(--muted); font-weight: 600; }
+.age-prices.age-prices .ap-price-card--featured .ap-price-unit, .age-positions.age-positions .ap-price-card--featured .ap-price-unit{ color: rgba(255, 255, 255, 0.6); }
+.age-prices.age-prices .ap-price-bottom .btn, .age-positions.age-positions .ap-price-bottom .btn{ width: 100%; margin-top: 20px; }
+@media (max-width: 768px){.age-prices.age-prices .ap-price-card, .age-positions.age-positions .ap-price-card{ min-height: auto; padding: 24px; }}
+.age-prices.age-prices .tmonth, .age-positions.age-positions .tmonth{margin-top:10px;padding-top:10px;border-top:1px solid rgba(128,128,128,.22); font:400 13.5px/1.7 system-ui,sans-serif;opacity:.92}
+.age-prices.age-prices .tmonth b, .age-positions.age-positions .tmonth b{font-weight:700}</style></head><body><div class="page">
         <header class="header ">
             <div class="container">
                 <div class="header__wrap">
@@ -12798,6 +12833,10 @@ html {
                 <ul class="hero-points" aria-label="Как помогает спортивный психолог"><li class="hero-point"><svg class="hero-point-icon" viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-8 8H5l1.5-3.1a8 8 0 1 1 13.5-4.9Z"></path><path d="M9 11.5h6M9 15h3"></path></svg><div class="hero-point-copy"><strong>Индивидуальные консультации спортивного психолога</strong><span>Справиться с волнением перед стартом и вернуть уверенность после ошибок.</span></div></li><li class="hero-point"><svg class="hero-point-icon" viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.4"></circle><circle cx="16" cy="10" r="2"></circle><path d="M3 19v-2a5 5 0 0 1 10 0v2m1.5-3.5a3.5 3.5 0 0 1 6.5 2v1.5"></path></svg><div class="hero-point-copy"><strong>Детский спортивный психолог</strong><span>Помочь ребенку переживать проигрыши и поддерживать его без давления.</span></div></li><li class="hero-point"><svg class="hero-point-icon" viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="2"></circle><path d="M12 3v2m9 7h-2m-7 9v-2m-9-7h2"></path></svg><div class="hero-point-copy"><strong>Психодиагностика спортсмена</strong><span>Понять, почему под давлением падает концентрация.</span></div></li><li class="hero-point"><svg class="hero-point-icon" viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="2.7"></circle><path d="M7 19v-2a5 5 0 0 1 10 0v2M6 7a2.3 2.3 0 0 0 0 4.6M18 7a2.3 2.3 0 0 1 0 4.6M3 18v-.6A3.5 3.5 0 0 1 6 14m15 4v-.6a3.5 3.5 0 0 0-3-3.4"></path></svg><div class="hero-point-copy"><strong>Тренинги для спортивных команд</strong><span>Наладить общение игроков между собой и с тренером.</span></div></li></ul><div class="hero-actions">
                     <button class="btn" data-service="Индивидуальные футбольные тренировки с тренером" type="button" data-booking="Спортивная психология">ЗАПИСАТЬСЯ НА КОНСУЛЬТАЦИЮ <span class="arrow-icon"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
                     </button>
+                <div class="hero-price-options">
+                    <p>Первая встреча — бесплатно <span aria-hidden="true">|</span> Консультация: от ХХХХ ₽</p>
+                    <small>Для согласования: выберите условие первой встречи и укажите актуальную стоимость.</small>
+                </div>
                     
                 </div>
             </div>
@@ -12819,8 +12858,8 @@ html {
             <div class="swiper stats-swiper" aria-label="Преимущества школы ZOBNIN TEAM">
                 <div class="swiper-wrapper stats-swiper-wrapper">
                     <div class="swiper-slide stat">
-                        <div class="stat-value">6+</div>
-                        <div class="stat-label">лет. Принимаем детей от 6 лет, подростков 10–18 лет и взрослых</div>
+                        <div class="stat-value stat-value-age">6+<span>лет</span></div>
+                        <div class="stat-label">Принимаем детей от 6 лет, подростков 10–18 лет и взрослых</div>
                     </div>
                     <div class="swiper-slide stat">
                         <div class="stat-value">40–60</div>
@@ -12924,47 +12963,7 @@ html {
                     </div>
                 </article></div>
         </div>
-    </section><section class="section" id="positions" data-block="3-types">
-        <div class="container">
-            <div class="section-head">
-                <div>
-                    <p class="section-kicker">ЛЮБАЯ СПОРТИВНАЯ ДИСЦИПЛИНА</p>
-                    <h2>Психологическая подготовка в футболе и других видах спорта</h2>
-                </div>
-                
-            </div>
-            <div class="service-grid">
-                <article class="service-card">
-                    <div class="service-photo">
-                        <img src="./preview-assets/8bdfaa479b50c9a1.webp" alt="Футбольные упражнения на поле ZOBNIN TEAM">
-                    </div>
-                    <div class="service-body">
-                        <h3>Футбольный психолог</h3>
-                        <ul class="ticks">
-                            <li class="tick"><span class="tick-icon">✓</span> Полевые игроки и вратари любого возраста</li>
-                            <li class="tick"><span class="tick-icon">✓</span> Уверенность в единоборствах и после ошибок</li>
-                            <li class="tick"><span class="tick-icon">✓</span> Индивидуальные встречи и разбор командных связок</li>
-                        </ul>
-                        <p class="service-text">Работа психолога строится с учетом специфики футбола: работаем с предстартовым мандражом, страхом ошибиться в ответственный момент матча и другими аспектами игры. Помогаем футболистам быстрее принимать решения на поле, сохранять концентрацию на протяжении всех 90 минут и эффективно взаимодействовать с партнерами и тренером, сопротивляться давлению соперников.</p>
-                        
-                    </div>
-                </article><article class="service-card">
-                    <div class="service-photo">
-                        <img src="./preview-assets/29f981acba352a5c.webp" alt="Занятия по физической подготовке в академии">
-                    </div>
-                    <div class="service-body">
-                        <h3>Психолог в другом спорте</h3>
-                        <ul class="ticks">
-                            <li class="tick"><span class="tick-icon">✓</span> Хоккей, баскетбол и командные игровые дисциплины</li>
-                            <li class="tick"><span class="tick-icon">✓</span> Теннис, единоборства и индивидуальные виды спорта</li>
-                            <li class="tick"><span class="tick-icon">✓</span> Настройка на старты, фокус и профилактика выгорания</li>
-                        </ul>
-                        <p class="service-text">Работаем с хоккеистами, баскетболистами, теннисистами, единоборцами и представителями циклических дисциплин. Замеряем когнитивные и эмоциональные параметры: оцениваем скорость реакции, устойчивость внимания под нагрузкой и уровень тревожности. После этого даем конкретные упражнения и решаем проблемы под специфику вашего вида спорта.</p>
-                        
-                    </div>
-                </article></div>
-        </div>
-    </section><div class="coaches-scope section"><section class="coaches-section" id="coaches">
+    </section><section class="section" id="positions" data-block="3.1-positions"> <div class="container"> <div class="section-head"> <div> <p class="section-kicker">ЛЮБАЯ СПОРТИВНАЯ ДИСЦИПЛИНА</p> <h2>Психологическая подготовка в футболе и других видах спорта</h2> </div> </div> <div class="age-positions"> <article class="ap-price-card"> <h3 class="ap-price-title">Футбольный психолог</h3> <ul class="ap-price-list"> <li>Полевые игроки и вратари любого возраста</li> <li>Уверенность в единоборствах и после ошибок</li> <li>Индивидуальные встречи и разбор командных связок</li> </ul> <p class="ap-price-text">Работа психолога строится с учетом специфики футбола: работаем с предстартовым мандражом, страхом ошибиться в ответственный момент матча и другими аспектами игры. Помогаем футболистам быстрее принимать решения на поле, сохранять концентрацию на протяжении всех 90 минут и эффективно взаимодействовать с партнерами и тренером, сопротивляться давлению соперников.</p> </article> <article class="ap-price-card"> <h3 class="ap-price-title">Психолог в другом спорте</h3> <ul class="ap-price-list"> <li>Хоккей, баскетбол и командные игровые дисциплины</li> <li>Теннис, единоборства и индивидуальные виды спорта</li> <li>Настройка на старты, фокус и профилактика выгорания</li> </ul> <p class="ap-price-text">Работаем с хоккеистами, баскетболистами, теннисистами, единоборцами и представителями циклических дисциплин. Замеряем когнитивные и эмоциональные параметры: оцениваем скорость реакции, устойчивость внимания под нагрузкой и уровень тревожности. После этого даем конкретные упражнения и решаем проблемы под специфику вашего вида спорта.</p> </article> </div> </div> </section><div class="coaches-scope section"><section class="coaches-section" id="coaches">
         <div class="container">
             <h2 class="section-title">Наши спортивные психологи</h2>
             <p class="price-confirmation" id="coaches-confirmation">Для согласования: добавьте портреты всех трех психологов. Укажите полное имя Сабы и заполните данные в карточках: опыт, образование и с кем работает каждый специалист.</p>
@@ -12978,7 +12977,7 @@ html {
                 <div class="coach-card">
                     <div class="coach-photo-wrap"><span class="coach-photo-placeholder">Фото психолога</span></div>
                     <div class="coach-body">
-                        <div class="coach-name">Остащенко Александр Дмитриевич</div><div class="coach-role">Футбольный психолог</div>
+                        <h3 class="coach-name">Остащенко Александр Дмитриевич</h3><div class="coach-role">Футбольный психолог</div>
                         <dl class="coach-facts">
                             <div class="coach-fact"><dt>Опыт</dt><dd>Молодежная команда ФК СКА г. Ростов-на-Дону (2020-2022)</dd></div>
                             <div class="coach-fact"><dt>Образование</dt><dd>МГУ имени М.В. Ломоносова, Психология спорта (2022-2028)</dd></div>
@@ -12992,7 +12991,7 @@ html {
                 <div class="coach-card">
                     <div class="coach-photo-wrap"><span class="coach-photo-placeholder">Фото психолога</span></div>
                     <div class="coach-body">
-                        <div class="coach-name">Мурашова Юлия</div><div class="coach-role">Спортивный психолог</div>
+                        <h3 class="coach-name">Мурашова Юлия</h3><div class="coach-role">Спортивный психолог</div>
                         <dl class="coach-facts">
                             <div class="coach-fact"><dt>Опыт</dt><dd>—</dd></div>
                             <div class="coach-fact"><dt>Образование</dt><dd>—</dd></div>
@@ -13006,7 +13005,7 @@ html {
                 <div class="coach-card">
                     <div class="coach-photo-wrap"><span class="coach-photo-placeholder">Фото психолога</span></div>
                     <div class="coach-body">
-                        <div class="coach-name">Саба</div><div class="coach-role">Спортивный психолог</div>
+                        <h3 class="coach-name">Саба</h3><div class="coach-role">Спортивный психолог</div>
                         <dl class="coach-facts">
                             <div class="coach-fact"><dt>Опыт</dt><dd>—</dd></div>
                             <div class="coach-fact"><dt>Образование</dt><dd>—</dd></div>
